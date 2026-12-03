@@ -1,0 +1,41 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database Backups & Local DB Files
+*.dump
+*.sql
+*.db
+*.sqlite*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+.eslintcache
+*.tsbuildinfo
+
+# Media & Uploads
+media/
+uploads/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

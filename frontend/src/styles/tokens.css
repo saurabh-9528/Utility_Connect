@@ -1,0 +1,24 @@
+/* Utility Connect Design Tokens — Aligned with DESIGN.md §2 */
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #0f172a;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-subtle: #e2e8f0;
+  --brand-primary: #0284c7;
+  --brand-hover: #0369a1;
+  --status-success: #16a34a;
+  --status-success-bg: #dcfce7;
+  --status-warning: #d97706;
+  --status-warning-bg: #fef3c7;
+  --status-danger: #dc2626;
+  --status-danger-bg: #fee2e2;
+  --status-info: #2563eb;
+  --status-info-bg: #dbeafe;
+
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-pill: 9999px;
+}
