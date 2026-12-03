@@ -473,7 +473,11 @@ async def test_conftest_cleanup_sql_is_dependency_safe_without_cascade(
     assert truncate_calls[0] == calls[-1]
     sql = truncate_calls[0].upper()
     assert "CASCADE" not in sql
-    assert "BILLING_RECORDS, CONSUMERS, AUDIT_LOGS, REFRESH_TOKENS, USERS RESTART IDENTITY" in sql
+    assert (
+        "NOTIFICATIONS, GRIEVANCE_EVENTS, GRIEVANCES, SYSTEM_SETTINGS, METER_READINGS, "
+        "WHATSAPP_MESSAGES, WHATSAPP_SESSIONS, BILLING_RECORDS, CONSUMERS, AUDIT_LOGS, "
+        "REFRESH_TOKENS, USERS RESTART IDENTITY"
+    ) in sql
 
 
 # ---------------------------------------------------------------------------

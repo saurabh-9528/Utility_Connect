@@ -37,6 +37,8 @@ LOGIN_ACCOUNT_POLICY = RateLimitPolicy(limit=10, window_seconds=900)
 LOGIN_COMBINED_POLICY = RateLimitPolicy(limit=5, window_seconds=900)
 REFRESH_IP_POLICY = RateLimitPolicy(limit=30, window_seconds=900)
 CONSUMER_PHONE_REVEAL_POLICY = RateLimitPolicy(limit=30, window_seconds=60)
+WHATSAPP_WEBHOOK_PHONE_POLICY = RateLimitPolicy(limit=30, window_seconds=60)
+WHATSAPP_VERIFY_FAIL_POLICY = RateLimitPolicy(limit=5, window_seconds=900)
 
 DEFAULT_MAX_KEYS = 10_000
 
@@ -62,6 +64,11 @@ def admin_key(scope: str, admin_id: uuid.UUID | str) -> str:
         admin_id if isinstance(admin_id, uuid.UUID) else uuid.UUID(str(admin_id).strip())
     )
     return f"admin:{scope}:{parsed_id}"
+
+
+def phone_key(scope: str, phone_number: str) -> str:
+    """Build a namespaced rate-limit key for a WhatsApp phone number."""
+    return f"phone:{scope}:{phone_number.strip() or 'unknown'}"
 
 
 class RateLimiter(Protocol):

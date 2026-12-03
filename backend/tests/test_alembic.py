@@ -28,17 +28,25 @@ def test_alembic_ini_and_script_directory() -> None:
 
     script_dir = ScriptDirectory.from_config(cfg)
     assert Path(script_dir.dir).resolve() == ALEMBIC_DIR.resolve()
-    assert script_dir.get_heads() == ["a3179ca42c00"]
+    assert script_dir.get_heads() == ["e44d0a68fd48"]
 
     revisions = list(script_dir.walk_revisions())
     assert [rev.revision for rev in revisions] == [
+        "e44d0a68fd48",
+        "7d767ef9380b",
+        "d3928be83777",
+        "140fce087205",
         "a3179ca42c00",
         "2514de9e0f68",
         "42fa4f402737",
     ]
-    assert revisions[0].down_revision == "2514de9e0f68"
-    assert revisions[1].down_revision == "42fa4f402737"
-    assert revisions[2].down_revision is None
+    assert revisions[0].down_revision == "7d767ef9380b"
+    assert revisions[1].down_revision == "d3928be83777"
+    assert revisions[2].down_revision == "140fce087205"
+    assert revisions[3].down_revision == "a3179ca42c00"
+    assert revisions[4].down_revision == "2514de9e0f68"
+    assert revisions[5].down_revision == "42fa4f402737"
+    assert revisions[6].down_revision is None
 
 
 def test_alembic_env_wires_base_metadata_and_compare_options() -> None:
@@ -101,7 +109,22 @@ def test_phase3_migrations_are_separate_and_models_discovered() -> None:
     import app.modules.audit.models  # noqa: F401
     import app.modules.auth.models  # noqa: F401
     import app.modules.consumers.models  # noqa: F401
+    import app.modules.grievances.models  # noqa: F401
+    import app.modules.notifications.models  # noqa: F401
+    import app.modules.readings.models  # noqa: F401
+    import app.modules.whatsapp.models  # noqa: F401
 
-    assert {"users", "refresh_tokens", "audit_logs", "consumers", "billing_records"}.issubset(
-        Base.metadata.tables.keys()
-    )
+    assert {
+        "users",
+        "refresh_tokens",
+        "audit_logs",
+        "consumers",
+        "billing_records",
+        "whatsapp_sessions",
+        "whatsapp_messages",
+        "meter_readings",
+        "system_settings",
+        "grievances",
+        "grievance_events",
+        "notifications",
+    }.issubset(Base.metadata.tables.keys())

@@ -114,6 +114,54 @@ class ConsumerPhoneRevealedMetadata(_BaseEventMetadata):
     """Approved metadata for `CONSUMER_PHONE_REVEALED`."""
 
 
+class ReadingSubmittedMetadata(_BaseEventMetadata):
+    """Approved metadata for `READING_SUBMITTED`."""
+
+
+class ReadingApprovedMetadata(_BaseEventMetadata):
+    """Approved metadata for `READING_APPROVED`."""
+
+
+class ReadingCorrectedMetadata(_BaseEventMetadata):
+    """Approved metadata for `READING_CORRECTED`."""
+
+
+class ReadingRejectedMetadata(_BaseEventMetadata):
+    """Approved metadata for `READING_REJECTED`."""
+
+
+class GrievanceCreatedMetadata(_BaseEventMetadata):
+    """Approved metadata for `GRIEVANCE_CREATED`."""
+
+
+class GrievanceAssignedMetadata(_BaseEventMetadata):
+    """Approved metadata for `GRIEVANCE_ASSIGNED`."""
+
+
+class GrievanceStatusChangedMetadata(_BaseEventMetadata):
+    """Approved metadata for `GRIEVANCE_STATUS_CHANGED`."""
+
+
+class GrievanceCommentAddedMetadata(_BaseEventMetadata):
+    """Approved metadata for `GRIEVANCE_COMMENT_ADDED`."""
+
+
+class NotificationDispatchedMetadata(_BaseEventMetadata):
+    """Approved metadata for `NOTIFICATION_DISPATCHED`."""
+
+
+class NotificationFailedMetadata(_BaseEventMetadata):
+    """Approved metadata for `NOTIFICATION_FAILED`."""
+
+
+class QRGeneratedMetadata(_BaseEventMetadata):
+    """Approved metadata for `QR_GENERATED`."""
+
+
+class AnalyticsCsvExportedMetadata(_BaseEventMetadata):
+    """Approved metadata for `ANALYTICS_CSV_EXPORTED`."""
+
+
 EVENT_METADATA_SCHEMAS: dict[str, type[_BaseEventMetadata]] = {
     "AUTH_LOGIN_SUCCESS": AuthLoginSuccessMetadata,
     "AUTH_LOGIN_FAILED": AuthLoginFailedMetadata,
@@ -126,6 +174,18 @@ EVENT_METADATA_SCHEMAS: dict[str, type[_BaseEventMetadata]] = {
     "CONSUMER_ACTIVATED": ConsumerActivatedMetadata,
     "CONSUMER_DEACTIVATED": ConsumerDeactivatedMetadata,
     "CONSUMER_PHONE_REVEALED": ConsumerPhoneRevealedMetadata,
+    "READING_SUBMITTED": ReadingSubmittedMetadata,
+    "READING_APPROVED": ReadingApprovedMetadata,
+    "READING_CORRECTED": ReadingCorrectedMetadata,
+    "READING_REJECTED": ReadingRejectedMetadata,
+    "GRIEVANCE_CREATED": GrievanceCreatedMetadata,
+    "GRIEVANCE_ASSIGNED": GrievanceAssignedMetadata,
+    "GRIEVANCE_STATUS_CHANGED": GrievanceStatusChangedMetadata,
+    "GRIEVANCE_COMMENT_ADDED": GrievanceCommentAddedMetadata,
+    "NOTIFICATION_DISPATCHED": NotificationDispatchedMetadata,
+    "NOTIFICATION_FAILED": NotificationFailedMetadata,
+    "QR_GENERATED": QRGeneratedMetadata,
+    "ANALYTICS_CSV_EXPORTED": AnalyticsCsvExportedMetadata,
 }
 
 

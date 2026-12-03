@@ -10,8 +10,14 @@ from app.core.config import Settings, get_settings
 from app.core.database import dispose_engine
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
+from app.modules.analytics.router import analytics_router, logs_router
 from app.modules.auth.router import router as auth_router
 from app.modules.consumers.router import router as consumers_router
+from app.modules.grievances.router import router as grievances_router
+from app.modules.ocr.router import router as media_router
+from app.modules.qr.router import router as qr_router
+from app.modules.readings.router import router as readings_router
+from app.modules.whatsapp.router import router as whatsapp_router
 
 _ALLOWED_CORS_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 _ALLOWED_CORS_HEADERS = ["Authorization", "Content-Type", "X-Request-ID"]
@@ -53,6 +59,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application.include_router(auth_router, prefix="/api/v1")
     application.include_router(consumers_router, prefix="/api/v1")
+    application.include_router(whatsapp_router, prefix="/api/v1")
+    application.include_router(media_router, prefix="/api/v1")
+    application.include_router(readings_router, prefix="/api/v1")
+    application.include_router(grievances_router, prefix="/api/v1")
+    application.include_router(qr_router, prefix="/api/v1")
+    application.include_router(analytics_router, prefix="/api/v1")
+    application.include_router(logs_router, prefix="/api/v1")
 
     @application.get("/api/v1/health", tags=["Health"])
     async def health_check() -> dict[str, str]:

@@ -43,6 +43,10 @@ if str(BACKEND_ROOT) not in sys.path:
 import app.modules.audit.models  # noqa: E402, F401
 import app.modules.auth.models  # noqa: E402, F401
 import app.modules.consumers.models  # noqa: E402, F401
+import app.modules.grievances.models  # noqa: E402, F401
+import app.modules.notifications.models  # noqa: E402, F401
+import app.modules.readings.models  # noqa: E402, F401
+import app.modules.whatsapp.models  # noqa: E402, F401
 from app.core.config import get_settings  # noqa: E402
 from app.core.database import (  # noqa: E402
     DEFAULT_MAX_OVERFLOW,

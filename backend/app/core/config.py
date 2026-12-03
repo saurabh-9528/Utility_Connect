@@ -162,6 +162,47 @@ class Settings(BaseSettings):
         alias="CORS_ORIGINS",
     )
 
+    whatsapp_transport: Literal["mock", "cloud"] = Field(
+        default="mock",
+        alias="WHATSAPP_TRANSPORT",
+    )
+    allow_live_whatsapp: bool = Field(
+        default=False,
+        alias="ALLOW_LIVE_WHATSAPP",
+    )
+    whatsapp_verify_token: SecretStr = Field(
+        default=SecretStr(""),
+        alias="WHATSAPP_VERIFY_TOKEN",
+    )
+    whatsapp_app_secret: SecretStr = Field(
+        default=SecretStr(""),
+        alias="WHATSAPP_APP_SECRET",
+    )
+    whatsapp_phone_number_id: str = Field(
+        default="",
+        alias="WHATSAPP_PHONE_NUMBER_ID",
+    )
+    whatsapp_access_token: SecretStr = Field(
+        default=SecretStr(""),
+        alias="WHATSAPP_ACCESS_TOKEN",
+    )
+    whatsapp_session_ttl_minutes: int = Field(
+        default=30,
+        alias="WHATSAPP_SESSION_TTL_MINUTES",
+        ge=1,
+        le=1440,
+    )
+    media_root: str = Field(
+        default="./media",
+        alias="MEDIA_ROOT",
+    )
+    max_upload_mb: int = Field(
+        default=5,
+        alias="MAX_UPLOAD_MB",
+        ge=1,
+        le=25,
+    )
+
     @field_validator("jwt_secret", mode="after")
     @classmethod
     def validate_jwt_secret(cls, value: SecretStr) -> SecretStr:
@@ -217,6 +258,14 @@ class Settings(BaseSettings):
             return [str(origin).strip() for origin in value if str(origin).strip()]
         raise ValueError("CORS_ORIGINS must be a list or comma-separated string.")
 
+    @field_validator("whatsapp_transport", mode="before")
+    @classmethod
+    def normalize_whatsapp_transport(cls, value: Any) -> str:
+        """Normalize WHATSAPP_TRANSPORT to lowercase."""
+        if isinstance(value, str):
+            return value.strip().lower()
+        return str(value)
+
     @model_validator(mode="after")
     def validate_cookie_security(self) -> "Settings":
         """Apply explicit dev/prod Cookie Secure defaults and enforce SameSite=None + Secure."""
@@ -226,6 +275,11 @@ class Settings(BaseSettings):
 
         if self.cookie_samesite == "none" and not self.cookie_secure:
             raise ValueError("COOKIE_SECURE must be True when COOKIE_SAMESITE is 'none'.")
+
+        if self.whatsapp_transport == "cloud" and not self.allow_live_whatsapp:
+            raise ValueError(
+                "WHATSAPP_TRANSPORT='cloud' requires ALLOW_LIVE_WHATSAPP=true."
+            )
 
         return self
 

@@ -36,7 +36,7 @@ EXPECTED_HOST = "127.0.0.1"
 EXPECTED_PORT = 5433
 EXPECTED_DB_NAME = "utility_connect_test"
 EXPECTED_PG_PREFIX = "PostgreSQL 16."
-EXPECTED_ALEMBIC_REVISION = "a3179ca42c00"
+EXPECTED_ALEMBIC_REVISION = "e44d0a68fd48"
 EXPECTED_PUBLIC_TABLES = frozenset(
     {
         "alembic_version",
@@ -45,12 +45,28 @@ EXPECTED_PUBLIC_TABLES = frozenset(
         "audit_logs",
         "consumers",
         "billing_records",
+        "whatsapp_sessions",
+        "whatsapp_messages",
+        "meter_readings",
+        "system_settings",
+        "grievances",
+        "grievance_events",
+        "notifications",
     }
 )
 EXPECTED_FOREIGN_KEYS = frozenset(
     {
         ("public", "refresh_tokens", "public", "users"),
         ("public", "billing_records", "public", "consumers"),
+        ("public", "whatsapp_sessions", "public", "consumers"),
+        ("public", "meter_readings", "public", "consumers"),
+        ("public", "meter_readings", "public", "users"),
+        ("public", "system_settings", "public", "users"),
+        ("public", "grievances", "public", "consumers"),
+        ("public", "grievances", "public", "meter_readings"),
+        ("public", "grievances", "public", "users"),
+        ("public", "grievance_events", "public", "grievances"),
+        ("public", "notifications", "public", "consumers"),
     }
 )
 
@@ -179,8 +195,9 @@ async def _assert_guards_and_truncate() -> tuple[str, str, int]:
         # PostgreSQL to abort the TRUNCATE instead of recursively truncating it.
         await conn.execute(
             text(
-                "TRUNCATE TABLE billing_records, consumers, audit_logs, "
-                "refresh_tokens, users RESTART IDENTITY;"
+                "TRUNCATE TABLE notifications, grievance_events, grievances, system_settings, "
+                "meter_readings, whatsapp_messages, whatsapp_sessions, billing_records, "
+                "consumers, audit_logs, refresh_tokens, users RESTART IDENTITY;"
             )
         )
 

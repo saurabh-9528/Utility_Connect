@@ -15,6 +15,16 @@ export default {
           DEFAULT: "var(--brand-primary)",
           hover: "var(--brand-hover)",
         },
+        status: {
+          success: "var(--status-success)",
+          "success-bg": "var(--status-success-bg)",
+          warning: "var(--status-warning)",
+          "warning-bg": "var(--status-warning-bg)",
+          danger: "var(--status-danger)",
+          "danger-bg": "var(--status-danger-bg)",
+          info: "var(--status-info)",
+          "info-bg": "var(--status-info-bg)",
+        },
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
